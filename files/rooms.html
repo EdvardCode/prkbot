@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свободные кабинеты</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: #edf1f6;
+        }
+
+        body {
+            padding: 30px 26px 34px;
+            font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05);
+        }
+
+        .page-header {
+            position: relative;
+            padding: 30px 34px 24px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border-bottom: 1px solid #e6ebf2;
+        }
+
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 30px;
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            margin: 9px 0 0;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .content {
+            padding: 6px 34px 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        col.col-lesson {
+            width: 76px;
+        }
+
+        col.col-time {
+            width: 128px;
+        }
+
+        thead th {
+            padding: 14px 14px 12px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+            white-space: nowrap;
+        }
+
+        thead th:first-child {
+            text-align: center;
+            border-top-left-radius: 10px;
+        }
+
+        thead th:last-child {
+            border-top-right-radius: 10px;
+        }
+
+        tbody td {
+            padding: 14px;
+            border-bottom: 1px solid #edf1f6;
+            font-size: 15px;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fbfcfe;
+        }
+
+        tbody td:first-child {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        tbody td:nth-child(2) {
+            color: #334155;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .td-room {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .room {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 52px;
+            padding: 6px 11px;
+            border: 1px solid #dbe3ec;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 9px 18px;
+            margin-top: 22px;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1px solid #e6ebf2;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+        }
+
+        .swatch-red {
+            background: #ff9999;
+        }
+
+        .swatch-yellow {
+            background: #ffff99;
+        }
+
+        .legend-note {
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="page-header">
+            <p class="eyebrow">Свободные кабинеты</p>
+            <h1>{{DAY}}</h1>
+            <p class="subtitle">Аудитории, свободные на указанное время</p>
+        </header>
+        <main class="content">
+            <table>
+                <colgroup>
+                    <col class="col-lesson">
+                    <col class="col-time">
+                    <col>
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>Пара</th>
+                        <th>Время</th>
+                        <th>Кабинеты</th>
+                    </tr>
+                </thead>
+                <tbody>{{BODY}}</tbody>
+            </table>
+            <div class="legend">
+                <span class="legend-item"><span class="swatch swatch-red"></span>красная отметка</span>
+                <span class="legend-item"><span class="swatch swatch-yellow"></span>жёлтая отметка</span>
+                <span class="legend-note">кабинеты с отметкой занимать нельзя</span>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
