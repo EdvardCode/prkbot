@@ -1,6 +1,6 @@
 const axios = require('axios');
 const fs = require('fs');
-const { vk } = require("../Cfg.json");
+const { vk } = require("../cfg.json");
 const settings = require("../settings.js");
 const storage = require("../helpers/globaldata.js");
 storage.init("vk_comment");
@@ -58,7 +58,7 @@ const getLastScheduleData = async () => {
 
         if (!latestDoc) {
             console.error("getLastScheduleData: ссылка на .xlsx файл не найдена.");
-            console.error("Проверь, что файл действительно прикреплен к последним сообщениям, и ID владельца (319573944) указан в cfg.json без пробелов.");
+            console.error("Проверь, что файл действительно прикреплен к последним сообщениям, и ID владельца указан в cfg.json (validuserids) без пробелов.");
             return null;
         }
 

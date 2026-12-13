@@ -1,8 +1,30 @@
-var settings = require("./files/settings.json");
-const fs = require("fs");
+var fs = require("fs");
+var path = require("path");
+
+const settingsPath = path.join(__dirname, "files", "settings.json");
+
+const load = () => {
+    try {
+        if (!fs.existsSync(settingsPath)) return {};
+        const raw = fs.readFileSync(settingsPath, "utf8");
+        return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+        console.error("Не удалось прочитать files/settings.json:", e.message);
+        return {};
+    }
+};
+
+var settings = load();
 
 const save = () => {
-    fs.writeFileSync("./files/settings.json", JSON.stringify(settings));
+    try {
+        if (!fs.existsSync(path.dirname(settingsPath))) {
+            fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
+        }
+        fs.writeFileSync(settingsPath, JSON.stringify(settings));
+    } catch (e) {
+        console.error("Не удалось сохранить files/settings.json:", e.message);
+    }
 };
 
 module.exports.set = (id, val) => {

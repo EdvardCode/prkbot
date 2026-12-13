@@ -60,7 +60,10 @@ async function closeBrowser() {
 
 async function htmlToImage(html, outputPath, norecurseve) {
   try {
-    if (!browser || !browser.isConnected()) {
+    // В puppeteer 24+ метод isConnected() удалён. Проверяем живость браузера
+    // по наличию процесса (.process()) — если он завершился, пересоздаём.
+    const browserAlive = browser && browser.process() && !browser.process().killed;
+    if (!browserAlive) {
       await closeBrowser();
       browser = await puppeteer.launch({ headless: "new", args: minimal_args });
     }

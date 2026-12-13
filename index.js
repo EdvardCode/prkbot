@@ -1,5 +1,7 @@
-const loader = require("./downloader/downloader.js");
+// Инициализацию файлов/папок нужно выполнить ПЕРВЫМ делом,
+// иначе settings.js (который грузится из downloader.js) не найдёт ./files/settings.json.
 const initalizepaths = require("./helpers/initalizefiles.js");
+const loader = require("./downloader/downloader.js");
 const exceleditor = require("./modules/exceleditor.js");
 const tempcleaner = require("./helpers/tempcleaner.js");
 const delivery = require("./telegram/modules/updatedilivery.js");

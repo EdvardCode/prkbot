@@ -68,8 +68,8 @@ worker = async ()=>{
 
     if (send){
         var subs = user[0].subscribes
-        if(subs || subs !== "{}" || subs.subscribes !== "{}"){
-            subs = JSON.parse(subs)
+        if (subs && subs !== "{}") {
+            try { subs = JSON.parse(subs) } catch (e) { subs = {} }
             var incrementer = 0
             for (const key in subs) {  
                 const item_name = subs[key]

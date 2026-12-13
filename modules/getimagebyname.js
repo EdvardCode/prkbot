@@ -3,6 +3,7 @@ const path = require('path');
 const { safeName } = require("../helpers/safepath.js")
 const excel2html = require("./exceltohtml.js")
 const html2image = require("./htmltoimage.js")
+const { renderSchedulePage } = require("./schedulepage.js")
 
 const tempdir = "./files/temp"
 
@@ -32,6 +33,16 @@ const telegramRequest = async (name, dirname = "") => {
         .filter(file => path.extname(file) === ".xlsx")
         .sort(byFileNameNumber)
 
+    // Заголовок для стилизованной страницы (в people/rooms в xlsx нет шапки).
+    let meta = {}
+    if (dirname === "/people") {
+        meta = { title: name, eyebrow: "Расписание преподавателя" }
+    } else if (dirname === "/rooms") {
+        meta = { title: "Кабинет " + name, eyebrow: "Расписание кабинета" }
+    } else {
+        meta = { title: name, eyebrow: "Расписание группы" }
+    }
+
     if (jpegfiles.length >= 3) {
         return jpegfiles.map(fileName => tempdir + `${dirname}/${folder}/` + fileName)
     }
@@ -44,8 +55,10 @@ const telegramRequest = async (name, dirname = "") => {
     for (let index = 0; index < xlsxfiles.length; index++) {
         const file = xlsxfiles[index]
         const imageName = (index + 1) + ".jpeg"
-        const path2html = await excel2html(path2element + "/" + file, path2element + "/" + (index + 1) + ".html")
-        await html2image(path2html, path2element + "/" + imageName)
+        const rawHtml = await excel2html(path2element + "/" + file, path2element + "/" + (index + 1) + ".html")
+        // Оборачиваем сырую xlsx-таблицу в дизайн в стиле «Свободные кабинеты».
+        const styledHtml = renderSchedulePage(rawHtml, meta)
+        await html2image(styledHtml, path2element + "/" + imageName)
         images.push(imageName)
     }
 

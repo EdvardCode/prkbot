@@ -13,7 +13,6 @@ storage.set("telegram_stop", true)
 const fs = require("fs")
 const adresformater = require("../helpers/xlsxadressformater.js");
 const { safeName } = require("../helpers/safepath.js");
-const { kMaxLength } = require('buffer');
 const numberToAddress = adresformater.numberToAddress
 const addressToNumber = adresformater.addressToNumber
 const addToStringAddress = adresformater.addToStringAddress
@@ -61,8 +60,9 @@ module.exports.run = async () => {
             //console.log(cource_range)
             for (let index = 0; index < cource_range.length; index++) {
                 const range = cource_range[index]
-                if(range.start != range.end){
-                    
+                // Если диапазон пустой — course не собирается, coursesexcel ниже использовать нельзя.
+                if (range.start == range.end) continue;
+                {
 
                     var courses = await schedule.createExcel()
                     var coursesexcel = new excelParser(courses,SheetName)
