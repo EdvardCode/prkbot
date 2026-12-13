@@ -219,4 +219,4 @@ MIT
 
 ## 👤 Автор
 
-**EdvardCode** - [GitHub](https://github.com/EdvardCode)
+**EdvardCode** - [GitHub](https://github.com/EdvardCode).
